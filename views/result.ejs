@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Turtle Identifier - Results</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🐢 Turtle Identifier (PoC)</h1>
+    <p>Results from OpenAI + Gemini</p>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2>Results</h2>
+      <p class="desc">Here’s what each model thinks about your turtle.</p>
+      <div class="result-grid">
+        <div class="panel">
+          <span class="badge">OpenAI (GPT‑4o‑mini Vision)</span>
+          <p><strong>Species:</strong> <%= openai.species %></p>
+          <p><strong>Confidence:</strong> <%= openai.confidence %></p>
+          <p class="small"><%= openai.rationale %></p>
+        </div>
+        <div class="panel">
+          <span class="badge">Gemini (1.5‑flash Vision)</span>
+          <p><strong>Species:</strong> <%= gemini.species %></p>
+          <p><strong>Confidence:</strong> <%= gemini.confidence %></p>
+          <p class="small"><%= gemini.rationale %></p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:1rem">
+        <span class="badge">Preview</span>
+        <img class="preview" src="data:<%= mime %>;base64,<%= base64 %>" alt="Uploaded image preview">
+      </div>
+
+      <div class="form-row" style="margin-top:1rem">
+        <a href="/"><button>Try another image</button></a>
+      </div>
+    </section>
+  </main>
+  <footer>Simple proof-of-concept • Auto file cleanup • Yellow + Slate theme</footer>
+</body>
+</html>
